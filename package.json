@@ -1,0 +1,22 @@
+{
+  "name": "breuklijn",
+  "version": "0.2.0",
+  "description": "Een vrij speelbare 3D-stad met destructieve pulsen en instortende gebouwen.",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node build.cjs",
+    "test": "node checks.js && node scenarios.js",
+    "test:browser": "npm run build && node browser-test.cjs"
+  },
+  "dependencies": {
+    "@dimforge/rapier3d-compat": "0.21.0",
+    "@fontsource/barlow": "5.3.1",
+    "@fontsource/barlow-condensed": "5.3.1",
+    "three": "0.180.0"
+  },
+  "devDependencies": {
+    "esbuild": "0.28.2",
+    "playwright-core": "1.66.0"
+  }
+}

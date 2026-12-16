@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#172531">
+<title>Breuklijn • Havenstad</title>
+<style>/*STYLE*/</style>
+</head>
+<body>
+<canvas id="view" aria-label="Havenstad in 3D"></canvas>
+<div id="hud">
+ <div class="brand">
+   <svg class="logo" viewBox="0 0 46 46" fill="currentColor">
+     <path d="M2 14 12 10V40L2 36ZM15 8 26 3V19L20 26L26 24V43L15 41Z"/>
+     <path d="M30 7 39 11 37 19 29 21Z M29 24 39 22 39 38 29 43Z M41 13 45 15 43 20 39 18Z"/>
+   </svg>
+   <div><h1>BREUKLIJN</h1><span>HAVENSTAD</span></div>
+ </div>
+ <div class="options">
+  <button id="slow" title="Vertraag de tijd (T)" aria-label="Vertraag de tijd" aria-pressed="false">
+   <svg viewBox="0 0 24 24"><path d="M12 5a8 8 0 1 1-7.9 9M9 2h6m-3 0v3M5 8h3m-6 3h4m6 2 3-4"/><circle cx="12" cy="13" r="1"/></svg><span>1×</span>
+  </button>
+  <button id="sound" title="Geluid aan of uit (M)" aria-label="Geluid aan of uit" aria-pressed="true">
+   <svg viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3Z" fill="currentColor"/><path class="on" d="M16 8a6 6 0 0 1 0 8m3-11a10 10 0 0 1 0 14"/><path class="off" d="m16 10 5 5m0-5-5 5"/></svg>
+  </button>
+  <button id="full" title="Volledig scherm (F)" aria-label="Volledig scherm">
+   <svg viewBox="0 0 24 24"><path class="on" d="M9 4H4v5m11-5h5v5M9 20H4v-5m11 5h5v-5"/><path class="off" d="M4 9h5V4m11 5h-5V4M4 15h5v5m11-5h-5v5"/></svg>
+  </button>
+  <button id="pause" title="Pauze en besturing (Esc)" aria-label="Pauze en besturing">
+    <svg viewBox="0 0 24 24" fill="currentColor" style="stroke:none"><rect x="5" y="4" width="5" height="16" rx="1"/><rect x="14" y="4" width="5" height="16" rx="1"/></svg>
+  </button>
+ </div>
+ <div id="target">
+  <svg width="35" height="35" viewBox="0 0 36 36"><path d="M18 3v7m0 16v7M3 18h7m16 0h7" fill="none" stroke="white" stroke-width="2.3" stroke-linecap="round"/><circle cx="18" cy="18" r="2" fill="white"/></svg>
+ </div>
+ <div id="gain"></div>
+ <div id="toast" role="status"></div>
+ <div class="controls">
+   <div><span><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd></span>Vliegen</div>
+   <div><span><kbd>Q</kbd><kbd>E</kbd></span>Omlaag / omhoog</div>
+   <div><span><svg width="18" height="23" viewBox="0 0 18 23"><rect x="2" y="1.5" width="14" height="20" rx="7"/><path d="M9 1.5V10M2 10h14"/><path d="M9 2 Q2 2 2 10H9Z" fill="currentColor"/></svg></span><i id="lookHint">Klik om te vuren · Esc voor menu</i></div>
+ </div>
+ <div id="startWrap"><button id="start" type="button" hidden>
+   <svg viewBox="0 0 18 18" width="18" height="18" fill="currentColor"><path d="M4.6 2.4A1 1 0 0 1 6 1.53l10.1 6.56a1.05 1.05 0 0 1 0 1.82L6 16.47a1 1 0 0 1-1.4-.87Z"/></svg>
+   Klik om te spelen
+ </button></div>
+ <div id="levels" aria-label="Explosiegrootte"></div>
+ <div id="touch">
+  <div id="pad"><div></div></div>
+  <div class="lifts"><button id="rise" aria-label="Omhoog">⌃</button><button id="fall" aria-label="Omlaag">⌄</button></div>
+ </div>
+</div>
+<div id="overlay" hidden>
+ <section role="dialog" aria-modal="true" aria-labelledby="heading">
+  <div class="eyebrow">BREUKLIJN &nbsp; / &nbsp; HAVENSTAD</div>
+  <h2 id="heading">Gepauzeerd</h2>
+  <div id="score"></div>
+  <div id="help">
+    <div>Vliegen <span>W A S D</span></div>
+    <div>Rondkijken <span>Muis of pijltjes</span></div>
+    <div>Omlaag / omhoog <span>Q / E</span></div>
+    <div>Sneller vliegen <span>Shift</span></div>
+    <div>Vuren met het vizier <span>Klik of spatie</span></div>
+    <div>Explosiegrootte <span>1 – 4 of scrollen</span></div>
+    <div>Tijd, geluid, volledig scherm <span>T / M / F</span></div>
+    <div>Pauze <span>Esc of P</span></div>
+    <div>Kadetorens / stadspark <span>V / C</span></div>
+  </div>
+  <p id="mobileHelp">Sleep om rond te kijken. Tik om te vuren op het midden van het vizier. Vlieg met de cirkel links en verander je hoogte met de pijltjes.</p>
+  <div class="menurow small" id="mobileViews"><button id="goQuay">Naar Kadetorens</button><button id="goPark">Naar stadspark</button></div>
+  <label id="mouseSensitivity">Gevoeligheid <input id="sensitivity" type="range" min="25" max="200" value="100" step="5"><output for="sensitivity" id="sensValue">100%</output></label>
+  <div class="menurow small" id="menuLevels" role="group" aria-label="Explosiegrootte"></div>
+  <div class="menurow small"><button id="menuSound">Geluid aan</button><button id="menuSlow">Tijd 1×</button><button id="menuFull">Volledig scherm</button></div>
+  <div class="menurow small"><button id="shake" aria-pressed="true">Cameratrilling</button><button id="quality">Beeldkwaliteit</button></div>
+  <div class="menurow"><button id="reset">Stad herstellen</button><button id="resume">Verder spelen</button></div>
+ </section>
+</div>
+<div id="loading"><h2>Breuklijn</h2><p>Havenstad laden…</p></div>
+<script>/*GAME*/</script>
+</body></html>
